@@ -1,10 +1,10 @@
- // Mengimpor modul input sinkron untuk terminal
-
+import * as readlineSync from "readline-sync"; // Mengimpor modul input sinkron untuk terminal
+ 
 // ----------------------------------------------------------------------------
 // [PROGRESS 2 - Jumat, 27 Nov 2026] DEFINISI TIPE DATA, KONSTANTA & VARIABEL
 // Mencakup: interface/type entitas, tipe string, number, boolean, const & let
 // ----------------------------------------------------------------------------
-
+ 
 // Struktur entitas Menu (daftar menu restoran yang tersedia)
 
 
@@ -23,16 +23,18 @@
 
 
 
-
-// Konstanta tetap untuk batas diskon dan pembulatan pembayaran
-const BATAS_DISKON_BESAR = 100000; // Batas minimal total belanja diskon besar (Rp100.000)
-const BATAS_DISKON_KECIL = 50000;   // Batas minimal total belanja diskon kecil (Rp50.000)
-const KELIPATAN_BULAT = 100;        // Pembulatan ke bawah ke kelipatan ratusan rupiah
-
+ 
+// Konstanta tetap untuk batas diskon (sama dengan aturan diskon pada proyek awal) dan pembulatan pembayaran
+const BATAS_DISKON_PEGAWAI = 250000; // Belanja minimal pegawai agar mendapat diskon (Rp250.000)
+const BATAS_DISKON_UMUM = 500000;    // Belanja minimal pelanggan umum agar mendapat diskon (Rp500.000)
+const BATAS_DISKON_TENGAH = 500000;  // Batas total belanja untuk diskon tingkat tengah (Rp500.000)
+const BATAS_DISKON_BESAR = 1000000;  // Total belanja di atas batas ini mendapat diskon tertinggi (Rp1.000.000)
+const KELIPATAN_BULAT = 100;         // Pembulatan ke bawah ke kelipatan ratusan rupiah
+ 
 // Variabel kontrol aplikasi dan counter ID pesanan (menggunakan let karena nilainya berubah)
 let jalan = true;      // Penanda perulangan menu utama aktif/berhenti
 let counterPesanan = 3; // Pencacah untuk membuat ID pesanan baru yang unik
-
+ 
 // Data awal (seed data) daftar menu restoran "Noer Chinefood" (10 menu)
 const daftarMenu = [
     { id: "M001", nama: "Nasi Goreng Chili", kategori: "Makanan", harga: 18000, tersedia: true },
@@ -46,24 +48,25 @@ const daftarMenu = [
     { id: "D004", nama: "Air Putih", kategori: "Minuman", harga: 4000, tersedia: true },
     { id: "D005", nama: "Jus", kategori: "Minuman", harga: 8000, tersedia: false }, // Contoh menu sedang kosong
 ];
-
+ 
 // Data awal (seed data) pesanan aktif (2 pesanan contoh)
 let daftarPesanan = [
     { id: "P001", menuId: "M001", namaMenu: "Nasi Goreng Chili", kategori: "Makanan", harga: 18000, porsi: 2 },
     { id: "P002", menuId: "D001", namaMenu: "Es Teh", kategori: "Minuman", harga: 5000, porsi: 2 },
 ];
-
+ 
+// ----------------------------------------------------------------------------
 // [PROGRESS 2 - Jumat, 27 Nov 2026] FUNGSI BANTU & PERHITUNGAN BERTIPE
 // Mencakup: fungsi dengan return nilai hitung, fungsi void, operator aritmatika,
 // perbandingan, logika, compound, dan seleksi kondisi (if, switch, nested 3 tingkat)
 // ----------------------------------------------------------------------------
-
+ 
 // Fungsi bertipe number dengan parameter: menghitung subtotal satu pesanan (harga * porsi)
 function hitungSubtotal(harga, porsi) {
     // Menggunakan operator aritmatika perkalian (*)
     return harga * porsi;
 }
-
+ 
 // Fungsi bertipe number tanpa parameter: menghitung total seluruh pesanan menggunakan loop for...of & compound (+=)
 function hitungTotalBelanja() {
     let total = 0; // Inisialisasi akumulator total belanja
@@ -73,53 +76,84 @@ function hitungTotalBelanja() {
     }
     return total; // Mengembalikan total belanja sebelum diskon
 }
-
+ 
 // Fungsi bertipe number dengan parameter: menentukan persentase diskon berdasarkan status dan total belanja
-// Memuat seleksi kondisi if majemuk (&&) dan nested 3 tingkat (if -> if/else if -> kondisi nominal)
+// Memuat seleksi kondisi if majemuk (&&) dan nested 3 tingkat (if -> if -> if/else if)
 function tentukanPersentaseDiskon(status, totalBelanja) {
     let persenDiskon = 0; // Nilai default diskon 0%
-
+ 
     // Tingkat 1: cek status pembeli
     if (status === "pegawai") {
         // Tingkat 2: cek apakah memenuhi syarat minimal diskon pegawai
-        if (totalBelanja >= BATAS_DISKON_KECIL && totalBelanja > 0) {
+        if (totalBelanja >= BATAS_DISKON_PEGAWAI && totalBelanja > 0) {
             // Tingkat 3: tentukan besaran persentase berdasarkan nominal total belanja
-            if (totalBelanja >= BATAS_DISKON_BESAR) {
-                persenDiskon = 15; // Diskon 15% untuk pegawai belanja >= Rp100.000
+            if (totalBelanja > BATAS_DISKON_BESAR) {
+                persenDiskon = 20; // Diskon 20% untuk pegawai belanja di atas Rp1.000.000
+            } else if (totalBelanja >= BATAS_DISKON_TENGAH) {
+                persenDiskon = 15; // Diskon 15% untuk pegawai belanja Rp500.000 - Rp1.000.000
             } else {
-                persenDiskon = 10; // Diskon 10% untuk pegawai belanja Rp50.000 - Rp99.999
+                persenDiskon = 10; // Diskon 10% untuk pegawai belanja Rp250.000 - Rp499.999
             }
         }
     } else if (status === "umum") {
         // Tingkat 2: cek apakah memenuhi syarat minimal diskon umum
-        if (totalBelanja >= BATAS_DISKON_KECIL && totalBelanja > 0) {
+        if (totalBelanja >= BATAS_DISKON_UMUM && totalBelanja > 0) {
             // Tingkat 3: tentukan besaran persentase berdasarkan nominal total belanja
-            if (totalBelanja >= BATAS_DISKON_BESAR) {
-                persenDiskon = 10; // Diskon 10% untuk umum belanja >= Rp100.000
+            if (totalBelanja > BATAS_DISKON_BESAR) {
+                persenDiskon = 15; // Diskon 15% untuk umum belanja di atas Rp1.000.000
             } else {
-                persenDiskon = 5; // Diskon 5% untuk umum belanja Rp50.000 - Rp99.999
+                persenDiskon = 10; // Diskon 10% untuk umum belanja Rp500.000 - Rp1.000.000
             }
         }
     }
-
-    return persenDiskon; // Mengembalikan persentase diskon (angka 0..15)
+ 
+    return persenDiskon; // Mengembalikan persentase diskon (angka 0..20)
 }
+ 
 // Fungsi bertipe number dengan parameter: membulatkan nominal pembayaran ke bawah ke kelipatan ratusan
 function bulatkanKeRatusan(nominal) {
     // Menggunakan operator aritmatika modulo (%) dan pengurangan (-)
     const sisa = nominal % KELIPATAN_BULAT;
     return nominal - sisa;
 }
-
+ 
+// Fungsi bertipe number dengan parameter: menghitung nominal potongan harga dari persentase diskon
+function hitungPotongan(totalBelanja, persenDiskon) {
+    let potongan = totalBelanja; // Mulai dari total belanja
+    potongan *= persenDiskon; // Compound assignment perkalian (*=)
+    potongan /= 100;          // Compound assignment pembagian (/=) untuk mengubah persen menjadi nominal
+    return Math.round(potongan); // Dibulatkan ke rupiah terdekat
+}
+ 
+// Fungsi bertipe number dengan parameter: menghitung total yang dibayar setelah dikurangi potongan lalu dibulatkan
+function hitungTotalBayar(totalBelanja, potongan) {
+    let sisaBayar = totalBelanja; // Mulai dari total sebelum diskon
+    sisaBayar -= potongan;                // Compound assignment pengurangan (-=)
+    return bulatkanKeRatusan(sisaBayar);  // Dibulatkan ke bawah ke ratusan rupiah
+}
+ 
+// Fungsi bertipe number tanpa parameter: menghitung rata-rata harga per porsi dari seluruh pesanan
+function hitungRataRataPerPorsi() {
+    let totalPorsi = 0; // Akumulator jumlah porsi
+    daftarPesanan.forEach((item) => {
+        totalPorsi += item.porsi; // Menjumlahkan porsi tiap pesanan
+    });
+    // Operator perbandingan !== mencegah pembagian dengan nol
+    if (totalPorsi !== 0) {
+        return hitungTotalBelanja() / totalPorsi; // Operator aritmatika pembagian (/)
+    }
+    return 0;
+}
+ 
 // Fungsi bertipe boolean dengan parameter: memvalidasi input bilangan bulat positif (bukan NaN dan > 0)
 function validasiBilanganBulatPositif(nilai) {
-    // Menggunakan operator perbandingan dan logika (&&, !, >)
+    // Menggunakan operator perbandingan dan logika (||, !, <=)
     if (Number.isNaN(nilai) || !Number.isInteger(nilai) || nilai <= 0) {
         return false; // Input tidak valid
     }
     return true; // Input valid
 }
-
+ 
 // Fungsi bertipe void tanpa parameter: menampilkan daftar menu restoran ke terminal
 function tampilkanDaftarMenu() {
     console.log("\n============================================================");
@@ -135,4 +169,117 @@ function tampilkanDaftarMenu() {
     }
     console.log("============================================================");
 }
-tampilkanDaftarMenu();
+
+// Fungsi void: menambahkan pesanan baru dari menu yang tersedia
+function tambahPesanan() {
+    tampilkanDaftarMenu();
+
+    const menuId = readlineSync.question("Masukkan ID menu yang ingin dipesan: ").trim().toUpperCase();
+    const menu = daftarMenu.find((item) => item.id === menuId);
+
+    if (menu === undefined) {
+        console.log("Menu tidak ditemukan.");
+        return;
+    }
+    if (!menu.tersedia) {
+        console.log(`Menu ${menu.nama} sedang habis.`);
+        return;
+    }
+
+    const porsi = Number(readlineSync.question("Masukkan jumlah porsi: ").trim());
+    if (!validasiBilanganBulatPositif(porsi)) {
+        console.log("Jumlah porsi harus berupa bilangan bulat positif.");
+        return;
+    }
+
+    const id = `P${String(counterPesanan).padStart(3, "0")}`;
+    counterPesanan++;
+    daftarPesanan.push({
+        id,
+        menuId: menu.id,
+        namaMenu: menu.nama,
+        kategori: menu.kategori,
+        harga: menu.harga,
+        porsi,
+    });
+    console.log(`Pesanan ${id} berhasil ditambahkan: ${porsi} porsi ${menu.nama}.`);
+}
+
+// ----------------------------------------------------------------------------
+// [PROGRESS 2 - Jumat, 27 Nov 2026] MENU UTAMA & LOOP PERULANGAN (WHILE + SWITCH)
+// Program terus berulang sampai pengguna memilih opsi Keluar (0)
+// ----------------------------------------------------------------------------
+function jalankanAplikasi() {
+    // Perulangan utama aplikasi menggunakan while
+    while (jalan) {
+        console.log("\n--------------------------------------------");
+        console.log("          NOER CHINEFOOD - MENU UTAMA       ");
+        console.log("--------------------------------------------");
+        console.log("1. Tambah Pesanan (Create)");
+        console.log("2. Lihat Pesanan (Read)");
+        console.log("3. Ubah Pesanan (Update)");
+        console.log("4. Hapus Pesanan (Delete)");
+        console.log("5. Cari Menu (Search)");
+        console.log("6. Bayar dan Cetak Nota");
+        console.log("0. Keluar");
+        console.log("--------------------------------------------");
+ 
+        const pilihanInput = readlineSync.question("Pilih menu (0-6): ").trim();
+        const pilihan = Number(pilihanInput);
+ 
+        // Validasi dasar jika input bukan angka bulat
+        if (pilihanInput === "" || Number.isNaN(pilihan) || !Number.isInteger(pilihan)) {
+            console.log("Input menu tidak valid! Masukkan angka 0 sampai 6.");
+            continue; // Lanjut ke iterasi menu utama berikutnya
+        }
+ 
+        // Seleksi kondisi switch dengan minimal 3 case + default dan break yang tepat
+        switch (pilihan) {
+            case 1:
+                tambahPesanan();
+                break;
+            case 2:
+                lihatPesanan();
+                break;
+            case 3:
+                tambahPesanan();
+                break;
+            case 4:
+                hapusPesanan();
+                break;
+            case 5:
+                cariMenu();
+                break;
+            case 6:
+                bayarDanCetakNota();
+                break;
+            case 0:
+                jalan = false; // Menghentikan perulangan while menu utama
+                console.log("\nTerima kasih telah berkunjung ke Noer Chinefood!");
+                break;
+            default:
+                console.log("Pilihan tidak tersedia! Silakan pilih angka 0 sampai 6.");
+                break;
+        }
+    }
+}
+ 
+// Memulai eksekusi program utama aplikasi console TypeScript
+jalankanAplikasi();
+ 
+function lihatPesanan() {
+    throw new Error("Function not implemented.");
+}
+
+function hapusPesanan() {
+    throw new Error("Function not implemented.");
+}
+
+function cariMenu() {
+    throw new Error("Function not implemented.");
+}
+
+function bayarDanCetakNota() {
+    throw new Error("Function not implemented.");
+}
+
