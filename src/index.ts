@@ -135,3 +135,4 @@ function tampilkanDaftarMenu(): void {
     }
     console.log("============================================================");
 }
+tampilkanDaftarMenu();
