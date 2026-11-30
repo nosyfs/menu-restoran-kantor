@@ -109,3 +109,47 @@ function tentukanPersentaseDiskon(status: string, totalBelanja: number): number 
 
     return persenDiskon; // Mengembalikan persentase diskon (angka 0..20)
 }
+// Fungsi bertipe number dengan parameter: membulatkan nominal pembayaran ke bawah ke kelipatan ratusan
+function bulatkanKeRatusan(nominal: number): number {
+    // Menggunakan operator aritmatika modulo (%) dan pengurangan (-)
+    const sisa: number = nominal % KELIPATAN_BULAT;
+    return nominal - sisa;
+}
+
+// Fungsi bertipe number dengan parameter: menghitung nominal potongan harga dari persentase diskon
+function hitungPotongan(totalBelanja: number, persenDiskon: number): number {
+    let potongan: number = totalBelanja; // Mulai dari total belanja
+    potongan = persenDiskon; // Compound assignment perkalian (=)
+    potongan /= 100;          // Compound assignment pembagian (/=) untuk mengubah persen menjadi nominal
+    return Math.round(potongan); // Dibulatkan ke rupiah terdekat
+}
+
+// Fungsi bertipe number dengan parameter: menghitung total yang dibayar setelah dikurangi potongan lalu dibulatkan
+function hitungTotalBayar(totalBelanja: number, potongan: number): number {
+    let sisaBayar: number = totalBelanja; // Mulai dari total sebelum diskon
+    sisaBayar -= potongan;                // Compound assignment pengurangan (-=)
+    return bulatkanKeRatusan(sisaBayar);  // Dibulatkan ke bawah ke ratusan rupiah
+}
+
+// Fungsi bertipe number tanpa parameter: menghitung rata-rata harga per porsi dari seluruh pesanan
+function hitungRataRataPerPorsi(): number {
+    let totalPorsi: number = 0; // Akumulator jumlah porsi
+    daftarPesanan.forEach((item: Pesanan) => {
+        totalPorsi += item.porsi; // Menjumlahkan porsi tiap pesanan
+    });
+    // Operator perbandingan !== mencegah pembagian dengan nol
+    if (totalPorsi !== 0) {
+        return hitungTotalBelanja() / totalPorsi; // Operator aritmatika pembagian (/)
+    }
+    return 0;
+}
+
+// Fungsi bertipe boolean dengan parameter: memvalidasi input bilangan bulat positif (bukan NaN dan > 0)
+function validasiBilanganBulatPositif(nilai: number): boolean {
+    // Menggunakan operator perbandingan dan logika (||, !, <=)
+    if (Number.isNaN(nilai) || !Number.isInteger(nilai) || nilai <= 0) {
+        return false; // Input tidak valid
+    }
+    return true; // Input valid
+}
+
