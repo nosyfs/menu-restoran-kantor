@@ -55,3 +55,101 @@ let daftarPesanan = [
     { id: "P002", menuId: "D001", namaMenu: "Es Teh", kategori: "Minuman", harga: 5000, porsi: 2 },
 ];
  
+// ----------------------------------------------------------------------------
+// [PROGRESS 2 - Jumat, 27 Nov 2026] FUNGSI BANTU & PERHITUNGAN BERTIPE
+// Mencakup: fungsi dengan return nilai hitung, fungsi void, operator aritmatika,
+// perbandingan, logika, compound, dan seleksi kondisi (if, switch, nested 3 tingkat)
+// ----------------------------------------------------------------------------
+
+// Fungsi bertipe number dengan parameter: menghitung subtotal satu pesanan (harga * porsi)
+function hitungSubtotal(harga, porsi) {
+    // Menggunakan operator aritmatika perkalian (*)
+    return harga * porsi;
+}
+
+// Fungsi bertipe number tanpa parameter: menghitung total seluruh pesanan menggunakan loop for...of & compound (+=)
+function hitungTotalBelanja() {
+    let total = 0; // Inisialisasi akumulator total belanja
+    for (const item of daftarPesanan) {
+        const subtotal = hitungSubtotal(item.harga, item.porsi); // Hitung subtotal tiap item
+        total += subtotal; // Menggunakan operator compound assignment (+=)
+    }
+    return total; // Mengembalikan total belanja sebelum diskon
+}
+
+// Fungsi bertipe number dengan parameter: menentukan persentase diskon berdasarkan status dan total belanja
+// Memuat seleksi kondisi if majemuk (&&) dan nested 3 tingkat (if -> if -> if/else if)
+function tentukanPersentaseDiskon(status, totalBelanja) {
+    let persenDiskon = 0; // Nilai default diskon 0%
+
+    // Tingkat 1: cek status pembeli
+    if (status === "pegawai") {
+        // Tingkat 2: cek apakah memenuhi syarat minimal diskon pegawai
+        if (totalBelanja >= BATAS_DISKON_PEGAWAI && totalBelanja > 0) {
+            // Tingkat 3: tentukan besaran persentase berdasarkan nominal total belanja
+            if (totalBelanja > BATAS_DISKON_BESAR) {
+                persenDiskon = 20; // Diskon 20% untuk pegawai belanja di atas Rp1.000.000
+            } else if (totalBelanja >= BATAS_DISKON_TENGAH) {
+                persenDiskon = 15; // Diskon 15% untuk pegawai belanja Rp500.000 - Rp1.000.000
+            } else {
+                persenDiskon = 10; // Diskon 10% untuk pegawai belanja Rp250.000 - Rp499.999
+            }
+        }
+    } else if (status === "umum") {
+        // Tingkat 2: cek apakah memenuhi syarat minimal diskon umum
+        if (totalBelanja >= BATAS_DISKON_UMUM && totalBelanja > 0) {
+            // Tingkat 3: tentukan besaran persentase berdasarkan nominal total belanja
+            if (totalBelanja > BATAS_DISKON_BESAR) {
+                persenDiskon = 15; // Diskon 15% untuk umum belanja di atas Rp1.000.000
+            } else {
+                persenDiskon = 10; // Diskon 10% untuk umum belanja Rp500.000 - Rp1.000.000
+            }
+        }
+    }
+
+    return persenDiskon; // Mengembalikan persentase diskon (angka 0..20)
+}
+// Fungsi bertipe number dengan parameter: membulatkan nominal pembayaran ke bawah ke kelipatan ratusan
+function bulatkanKeRatusan(nominal) {
+    // Menggunakan operator aritmatika modulo (%) dan pengurangan (-)
+    const sisa = nominal % KELIPATAN_BULAT;
+    return nominal - sisa;
+}
+
+// Fungsi bertipe number dengan parameter: menghitung nominal potongan harga dari persentase diskon
+function hitungPotongan(totalBelanja, persenDiskon) {
+    let potongan = totalBelanja; // Mulai dari total belanja
+    potongan = persenDiskon; // Compound assignment perkalian (=)
+    potongan /= 100;          // Compound assignment pembagian (/=) untuk mengubah persen menjadi nominal
+    return Math.round(potongan); // Dibulatkan ke rupiah terdekat
+}
+
+// Fungsi bertipe number dengan parameter: menghitung total yang dibayar setelah dikurangi potongan lalu dibulatkan
+function hitungTotalBayar(totalBelanja, potongan) {
+    let sisaBayar = totalBelanja; // Mulai dari total sebelum diskon
+    sisaBayar -= potongan;                // Compound assignment pengurangan (-=)
+    return bulatkanKeRatusan(sisaBayar);  // Dibulatkan ke bawah ke ratusan rupiah
+}
+
+// Fungsi bertipe number tanpa parameter: menghitung rata-rata harga per porsi dari seluruh pesanan
+function hitungRataRataPerPorsi() {
+    let totalPorsi = 0; // Akumulator jumlah porsi
+    daftarPesanan.forEach((item) => {
+        totalPorsi += item.porsi; // Menjumlahkan porsi tiap pesanan
+    });
+    // Operator perbandingan !== mencegah pembagian dengan nol
+    if (totalPorsi !== 0) {
+        return hitungTotalBelanja() / totalPorsi; // Operator aritmatika pembagian (/)
+    }
+    return 0;
+}
+
+// Fungsi bertipe boolean dengan parameter: memvalidasi input bilangan bulat positif (bukan NaN dan > 0)
+function validasiBilanganBulatPositif(nilai) {
+    // Menggunakan operator perbandingan dan logika (||, !, <=)
+    if (Number.isNaN(nilai) || !Number.isInteger(nilai) || nilai <= 0) {
+        return false; // Input tidak valid
+    }
+    return true; // Input valid
+}
+
