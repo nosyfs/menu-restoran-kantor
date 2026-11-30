@@ -118,9 +118,8 @@ function bulatkanKeRatusan(nominal: number): number {
 
 // Fungsi bertipe number dengan parameter: menghitung nominal potongan harga dari persentase diskon
 function hitungPotongan(totalBelanja: number, persenDiskon: number): number {
-    let potongan: number = totalBelanja; // Mulai dari total belanja
-    potongan = persenDiskon; // Compound assignment perkalian (=)
-    potongan /= 100;          // Compound assignment pembagian (/=) untuk mengubah persen menjadi nominal
+    let potongan: number = totalBelanja * persenDiskon;
+    potongan /= 100; // Mengubah persentase diskon menjadi nominal
     return Math.round(potongan); // Dibulatkan ke rupiah terdekat
 }
 
@@ -169,3 +168,183 @@ function tampilkanDaftarMenu(): void {
     console.log("============================================================");
 }
 
+// Menambahkan menu yang dipilih ke daftar pesanan aktif
+function tambahPesanan(): void {
+    tampilkanDaftarMenu();
+
+    const nomorMenu: number = Number(readlineSync.question("Pilih nomor menu: ").trim());
+    if (!Number.isInteger(nomorMenu) || nomorMenu < 1 || nomorMenu > daftarMenu.length) {
+        console.log("Nomor menu tidak valid.");
+        return;
+    }
+
+    const menu: Menu = daftarMenu[nomorMenu - 1]!;
+    if (!menu.tersedia) {
+        console.log(`${menu.nama} sedang habis.`);
+        return;
+    }
+
+    const porsi: number = Number(readlineSync.question("Masukkan jumlah porsi: ").trim());
+    if (!validasiBilanganBulatPositif(porsi)) {
+        console.log("Jumlah porsi harus berupa bilangan bulat positif.");
+        return;
+    }
+
+    const pesananBaru: Pesanan = {
+        id: `P${String(counterPesanan).padStart(3, "0")}`,
+        menuId: menu.id,
+        namaMenu: menu.nama,
+        kategori: menu.kategori,
+        harga: menu.harga,
+        porsi,
+    };
+    daftarPesanan.push(pesananBaru);
+    counterPesanan++;
+    console.log(`Pesanan ${menu.nama} berhasil ditambahkan.`);
+}
+
+// Menampilkan seluruh pesanan yang sedang aktif
+function lihatPesanan(): void {
+    console.log("\n================ DAFTAR PESANAN ================");
+    if (daftarPesanan.length === 0) {
+        console.log("Belum ada pesanan.");
+        return;
+    }
+
+    for (const item of daftarPesanan) {
+        console.log(`${item.id}. ${item.namaMenu} x${item.porsi} - Rp${hitungSubtotal(item.harga, item.porsi).toLocaleString("id-ID")}`);
+    }
+    console.log(`Total: Rp${hitungTotalBelanja().toLocaleString("id-ID")}`);
+}
+
+// Mengubah jumlah porsi pada pesanan berdasarkan ID
+function ubahPesanan(): void {
+    lihatPesanan();
+    const id: string = readlineSync.question("Masukkan ID pesanan yang akan diubah: ").trim().toUpperCase();
+    const item: Pesanan | undefined = daftarPesanan.find((pesanan: Pesanan) => pesanan.id === id);
+    if (item === undefined) {
+        console.log("Pesanan tidak ditemukan.");
+        return;
+    }
+
+    const porsi: number = Number(readlineSync.question("Masukkan jumlah porsi baru: ").trim());
+    if (!validasiBilanganBulatPositif(porsi)) {
+        console.log("Jumlah porsi harus berupa bilangan bulat positif.");
+        return;
+    }
+    item.porsi = porsi;
+    console.log("Pesanan berhasil diubah.");
+}
+
+// Menghapus pesanan berdasarkan ID
+function hapusPesanan(): void {
+    lihatPesanan();
+    const id: string = readlineSync.question("Masukkan ID pesanan yang akan dihapus: ").trim().toUpperCase();
+    const index: number = daftarPesanan.findIndex((pesanan: Pesanan) => pesanan.id === id);
+    if (index < 0) {
+        console.log("Pesanan tidak ditemukan.");
+        return;
+    }
+    daftarPesanan.splice(index, 1);
+    console.log("Pesanan berhasil dihapus.");
+}
+
+// Mencari menu berdasarkan nama atau kategori
+function cariMenu(): void {
+    const kataKunci: string = readlineSync.question("Masukkan nama atau kategori menu: ").trim().toLowerCase();
+    const hasil: Menu[] = daftarMenu.filter((menu: Menu) =>
+        menu.nama.toLowerCase().includes(kataKunci) || menu.kategori.toLowerCase().includes(kataKunci)
+    );
+    if (hasil.length === 0) {
+        console.log("Menu tidak ditemukan.");
+        return;
+    }
+    for (const menu of hasil) {
+        console.log(`[${menu.id}] ${menu.nama} (${menu.kategori}) - Rp${menu.harga.toLocaleString("id-ID")} | ${menu.tersedia ? "Tersedia" : "Habis"}`);
+    }
+}
+
+// Menghitung pembayaran dan mencetak nota
+function bayarDanCetakNota(): void {
+    if (daftarPesanan.length === 0) {
+        console.log("Belum ada pesanan untuk dibayar.");
+        return;
+    }
+    lihatPesanan();
+    const statusInput: string = readlineSync.question("Status pembeli (pegawai/umum): ").trim().toLowerCase();
+    if (statusInput !== "pegawai" && statusInput !== "umum") {
+        console.log("Status pembeli tidak valid.");
+        return;
+    }
+
+    const total: number = hitungTotalBelanja();
+    const persenDiskon: number = tentukanPersentaseDiskon(statusInput, total);
+    const potongan: number = hitungPotongan(total, persenDiskon);
+    const totalBayar: number = hitungTotalBayar(total, potongan);
+    console.log("\n================ NOTA PEMBAYARAN ================");
+    console.log(`Total belanja: Rp${total.toLocaleString("id-ID")}`);
+    console.log(`Diskon (${persenDiskon}%): Rp${potongan.toLocaleString("id-ID")}`);
+    console.log(`Total bayar: Rp${totalBayar.toLocaleString("id-ID")}`);
+    daftarPesanan = [];
+}
+
+// [PROGRESS 2 - Jumat, 27 Nov 2026] MENU UTAMA & LOOP PERULANGAN (WHILE + SWITCH)
+// Program terus berulang sampai pengguna memilih opsi Keluar (0)
+// ----------------------------------------------------------------------------
+function jalankanAplikasi(): void {
+    // Perulangan utama aplikasi menggunakan while
+    while (jalan) {
+        console.log("\n--------------------------------------------");
+        console.log("          NOER CHINEFOOD - MENU UTAMA       ");
+        console.log("--------------------------------------------");
+        console.log("1. Tambah Pesanan (Create)");
+        console.log("2. Lihat Pesanan (Read)");
+        console.log("3. Ubah Pesanan (Update)");
+        console.log("4. Hapus Pesanan (Delete)");
+        console.log("5. Cari Menu (Search)");
+        console.log("6. Bayar dan Cetak Nota");
+        console.log("0. Keluar");
+        console.log("--------------------------------------------");
+
+        const pilihanInput: string = readlineSync.question("Pilih menu (0-6): ").trim();
+        const pilihan: number = Number(pilihanInput);
+
+        // Validasi dasar jika input bukan angka bulat
+        if (pilihanInput === "" || Number.isNaN(pilihan) || !Number.isInteger(pilihan)) {
+            console.log("Input menu tidak valid! Masukkan angka 0 sampai 6.");
+            continue; // Lanjut ke iterasi menu utama berikutnya
+        }
+
+        // Seleksi kondisi switch dengan minimal 3 case + default dan break yang tepat
+        switch (pilihan) {
+            case 1:
+                tambahPesanan();
+                break;
+            case 2:
+                lihatPesanan();
+                break;
+            case 3:
+                ubahPesanan();
+                break;
+            case 4:
+                hapusPesanan();
+                break;
+            case 5:
+                cariMenu();
+                break;
+            case 6:
+                bayarDanCetakNota();
+                break;
+            case 0:
+                jalan = false; // Menghentikan perulangan while menu utama
+                console.log("\nTerima kasih telah berkunjung ke Noer Chinefood!");
+                break;
+            default:
+                console.log("Pilihan tidak tersedia! Silakan pilih angka 0 sampai 6.");
+                break;
+        }
+    }
+}
+
+// Memulai eksekusi program utama aplikasi console TypeScript
+jalankanAplikasi();
