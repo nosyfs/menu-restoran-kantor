@@ -118,9 +118,8 @@ function bulatkanKeRatusan(nominal: number): number {
 
 // Fungsi bertipe number dengan parameter: menghitung nominal potongan harga dari persentase diskon
 function hitungPotongan(totalBelanja: number, persenDiskon: number): number {
-    let potongan: number = totalBelanja; // Mulai dari total belanja
-    potongan = persenDiskon; // Compound assignment perkalian (=)
-    potongan /= 100;          // Compound assignment pembagian (/=) untuk mengubah persen menjadi nominal
+    let potongan: number = totalBelanja * persenDiskon;
+    potongan /= 100; // Mengubah persentase diskon menjadi nominal
     return Math.round(potongan); // Dibulatkan ke rupiah terdekat
 }
 
