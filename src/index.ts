@@ -118,7 +118,8 @@ function bulatkanKeRatusan(nominal: number): number {
 
 // Fungsi bertipe number dengan parameter: menghitung nominal potongan harga dari persentase diskon
 function hitungPotongan(totalBelanja: number, persenDiskon: number): number {
-    let potongan: number = totalBelanja * persenDiskon;
+    let potongan: number = totalBelanja;
+    potongan *= persenDiskon;   
     potongan /= 100; // Mengubah persentase diskon menjadi nominal
     return Math.round(potongan); // Dibulatkan ke rupiah terdekat
 }
@@ -204,7 +205,7 @@ function jalankanAplikasi(): void {
                 lihatPesanan();
                 break;
             case 3:
-                tambahPesanan();
+                ubahPesanan();
                 break;
             case 4:
                 hapusPesanan();
@@ -335,40 +336,85 @@ function tambahPesanan(): void {
     console.log(
         `\nBerhasil! Pesanan [${pesananBaru.id}] ${pesananBaru.namaMenu} x${pesananBaru.porsi} ditambahkan (Subtotal: Rp${subtotalBaru.toLocaleString("id-ID")}).`
     );
-
-function tambahPesanan() {
-    throw new Error("Function not implemented.");
 }
 
-function lihatPesanan() {
-    throw new Error("Function not implemented.");
+
+
+function ubahPesanan(): void {
+    console.log("Fitur Ubah Pesanan (Update) akan dikerjakan pada Progress 5.");
 }
 
-function hapusPesanan() {
-    throw new Error("Function not implemented.");
+function hapusPesanan(): void {
+    console.log("Fitur Hapus Pesanan (Delete) akan dikerjakan pada Progress 5.");
 }
 
-function cariMenu() {
-    throw new Error("Function not implemented.");
+function cariMenu(): void {
+    console.log("Fitur Cari Menu (Search) akan dikerjakan pada Progress 6.");
 }
 
-function bayarDanCetakNota() {
-    throw new Error("Function not implemented.");
+function bayarDanCetakNota(): void {
+    console.log("Fitur Bayar dan Cetak Nota akan dikerjakan pada Progress 7.");
 }
-}
-function lihatPesanan() {
-    throw new Error("Function not implemented.");
-}
+// ----------------------------------------------------------------------------
+// [PROGRESS 4 - Rabu, 2 Des 2026] FITUR READ (LIHAT SEMUA & DETAIL BY ID)
+// Mencakup: tampil seluruh data rapi, detail by ID via find/findIndex, loop,
+// serta pesan khusus jika data kosong atau ID tidak ditemukan
+// ----------------------------------------------------------------------------
+function lihatPesanan(): void {
+    console.log("\n============================================================");
+    console.log("                     DAFTAR PESANAN AKTIF                   ");
+    console.log("============================================================");
 
-function hapusPesanan() {
-    throw new Error("Function not implemented.");
-}
+    // Kasus tepi: cek apakah array pesanan masih kosong
+    if (daftarPesanan.length === 0) {
+        console.log("Belum ada pesanan yang tercatat saat ini.");
+        return;
+    }
 
-function cariMenu() {
-    throw new Error("Function not implemented.");
-}
+    // Menampilkan seluruh data pesanan menggunakan forEach()
+    daftarPesanan.forEach((pesanan: Pesanan, index: number) => {
+        const subtotal: number = hitungSubtotal(pesanan.harga, pesanan.porsi);
+        console.log(
+            `${index + 1}. ID: ${pesanan.id} | ${pesanan.namaMenu} [${pesanan.kategori}] | ` +
+            `Harga: Rp${pesanan.harga.toLocaleString("id-ID")} | Porsi: ${pesanan.porsi} | ` +
+            `Subtotal: Rp${subtotal.toLocaleString("id-ID")}`
+        );
+    });
 
-function bayarDanCetakNota() {
-    throw new Error("Function not implemented.");
-}
+    const totalSementara: number = hitungTotalBelanja();
+    console.log("------------------------------------------------------------");
+    console.log(`Total Sementara (Sebelum Diskon): Rp${totalSementara.toLocaleString("id-ID")}`);
+    console.log("============================================================");
 
+    // Menanyakan apakah pengguna ingin melihat detail satu pesanan berdasarkan ID
+    const lihatDetail: string = readlineSync
+        .question("Ingin melihat detail satu pesanan berdasarkan ID? (Y/N): ")
+        .trim()
+        .toUpperCase();
+
+    if (lihatDetail === "Y") {
+        const cariId: string = readlineSync.question("Masukkan ID Pesanan (contoh: P001): ").trim().toUpperCase();
+
+        // Menggunakan findIndex() untuk mencari posisi data berdasarkan ID
+        const idx: number = daftarPesanan.findIndex((item: Pesanan) => item.id === cariId);
+
+        // Menggunakan find() untuk mengambil objek pesanan berdasarkan ID
+        const detailPesanan: Pesanan | undefined = daftarPesanan.find((item: Pesanan) => item.id === cariId);
+
+        if (idx === -1 || !detailPesanan) {
+            console.log(`Pesanan dengan ID "${cariId}" tidak ditemukan.`);
+        } else {
+            const subtotalDetail: number = hitungSubtotal(detailPesanan.harga, detailPesanan.porsi);
+            console.log("\n--- DETAIL PESANAN ---");
+            console.log(`Index Array   : ${idx}`);
+            console.log(`ID Pesanan    : ${detailPesanan.id}`);
+            console.log(`ID Menu       : ${detailPesanan.menuId}`);
+            console.log(`Nama Menu     : ${detailPesanan.namaMenu}`);
+            console.log(`Kategori      : ${detailPesanan.kategori}`);
+            console.log(`Harga Satuan  : Rp${detailPesanan.harga.toLocaleString("id-ID")}`);
+            console.log(`Jumlah Porsi  : ${detailPesanan.porsi}`);
+            console.log(`Subtotal      : Rp${subtotalDetail.toLocaleString("id-ID")}`);
+            console.log("----------------------");
+        }
+    }
+}
