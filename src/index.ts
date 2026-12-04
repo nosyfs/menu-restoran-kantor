@@ -412,9 +412,129 @@ function lihatPesanan(): void {
             console.log(`Nama Menu     : ${detailPesanan.namaMenu}`);
             console.log(`Kategori      : ${detailPesanan.kategori}`);
             console.log(`Harga Satuan  : Rp${detailPesanan.harga.toLocaleString("id-ID")}`);
-            console.log(`Jumlah Porsi  : ${detailPesanan.porsi}`);
+            console.log(`Jumlah Pogit i  : ${detailPesanan.porsi}`);
             console.log(`Subtotal      : Rp${subtotalDetail.toLocaleString("id-ID")}`);
             console.log("----------------------");
         }
     }
+}
+// ----------------------------------------------------------------------------
+// [PROGRESS 5] FITUR UPDATE (UBAH PESANAN BERDASARKAN ID)
+// Mencakup: cari by ID, tampilkan data lama, opsi lewati input kosong,
+// validasi menu tersedia & jumlah porsi bilangan bulat positif
+// ----------------------------------------------------------------------------
+function ubahPesanan(): void {
+    console.log("\n============================================================");
+    console.log("                        UBAH PESANAN                        ");
+    console.log("============================================================");
+
+    if (daftarPesanan.length === 0) {
+        console.log("Belum ada pesanan yang dapat diubah.");
+        return;
+    }
+
+    daftarPesanan.forEach((pesanan: Pesanan, index: number) => {
+        const subtotal: number = hitungSubtotal(pesanan.harga, pesanan.porsi);
+        console.log(
+            `${index + 1}. ID: ${pesanan.id} | ${pesanan.namaMenu} | Porsi: ${pesanan.porsi} | Subtotal: Rp${subtotal.toLocaleString("id-ID")}`
+        );
+    });
+
+    const inputId: string = readlineSync
+        .question("Masukkan ID Pesanan yang ingin diubah (contoh: P001, ketik 0 untuk batal): ")
+        .trim()
+        .toUpperCase();
+
+    if (inputId === "0" || inputId === "") {
+        console.log("Perubahan pesanan dibatalkan.");
+        return;
+    }
+
+    const idxTarget: number = daftarPesanan.findIndex((item: Pesanan) => item.id === inputId);
+    const pesananLama: Pesanan | undefined = daftarPesanan[idxTarget];
+
+    if (idxTarget === -1 || !pesananLama) {
+        console.log(`Error: Pesanan dengan ID "${inputId}" tidak ditemukan.`);
+        return;
+    }
+
+    const subtotalLama: number = hitungSubtotal(pesananLama.harga, pesananLama.porsi);
+    console.log("\n--- DATA PESANAN SAAT INI ---");
+    console.log(`ID Pesanan   : ${pesananLama.id}`);
+    console.log(`ID & Nama    : [${pesananLama.menuId}] ${pesananLama.namaMenu} (${pesananLama.kategori})`);
+    console.log(`Harga Satuan : Rp${pesananLama.harga.toLocaleString("id-ID")}`);
+    console.log(`Jumlah Porsi : ${pesananLama.porsi}`);
+    console.log(`Subtotal     : Rp${subtotalLama.toLocaleString("id-ID")}`);
+    console.log("-----------------------------");
+
+    tampilkanDaftarMenu();
+
+    // 1. Ubah menu (kosongkan untuk mempertahankan menu lama)
+    let menuBaru: Menu = {
+        id: pesananLama.menuId,
+        nama: pesananLama.namaMenu,
+        kategori: pesananLama.kategori,
+        harga: pesananLama.harga,
+        tersedia: true,
+    };
+
+    while (true) {
+        const inputMenuBaru: string = readlineSync
+            .question(`Masukkan ID Menu baru (kosongkan/Enter untuk tetap [${pesananLama.menuId}] ${pesananLama.namaMenu}): `)
+            .trim()
+            .toUpperCase();
+
+        if (inputMenuBaru === "") {
+            break;
+        }
+
+        const ditemukan: Menu | undefined = daftarMenu.find((m: Menu) => m.id === inputMenuBaru);
+        if (!ditemukan) {
+            console.log(`Error: Menu dengan ID "${inputMenuBaru}" tidak ditemukan.`);
+        } else if (!ditemukan.tersedia) {
+            console.log(`Error: Menu "${ditemukan.nama}" sedang habis/tidak tersedia.`);
+        } else {
+            menuBaru = ditemukan;
+            break;
+        }
+    }
+
+    // 2. Ubah jumlah porsi (kosongkan untuk mempertahankan porsi lama)
+    let porsiBaru: number = pesananLama.porsi;
+
+    while (true) {
+        const inputPorsiBaru: string = readlineSync
+            .question(`Masukkan jumlah porsi baru (kosongkan/Enter untuk tetap ${pesananLama.porsi}): `)
+            .trim();
+
+        if (inputPorsiBaru === "") {
+            break;
+        }
+
+        const angkaPorsi: number = Number(inputPorsiBaru);
+        if (!validasiBilanganBulatPositif(angkaPorsi)) {
+            console.log("Error: Jumlah porsi harus berupa angka bulat positif (lebih dari 0)!");
+            continue;
+        }
+
+        porsiBaru = angkaPorsi;
+        break;
+    }
+
+    // 3. Simpan pembaruan ke array pesanan
+    const pesananDiperbarui: Pesanan = {
+        id: pesananLama.id,
+        menuId: menuBaru.id,
+        namaMenu: menuBaru.nama,
+        kategori: menuBaru.kategori,
+        harga: menuBaru.harga,
+        porsi: porsiBaru,
+    };
+
+    daftarPesanan[idxTarget] = pesananDiperbarui;
+
+    const subtotalBaru: number = hitungSubtotal(pesananDiperbarui.harga, pesananDiperbarui.porsi);
+    console.log(
+        `\nBerhasil! Pesanan [${pesananDiperbarui.id}] diperbarui menjadi ${pesananDiperbarui.namaMenu} x${pesananDiperbarui.porsi} (Subtotal: Rp${subtotalBaru.toLocaleString("id-ID")}).`
+    );
 }
