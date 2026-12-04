@@ -340,10 +340,6 @@ function tambahPesanan(): void {
 
 
 
-function ubahPesanan(): void {
-    console.log("Fitur Ubah Pesanan (Update) akan dikerjakan pada Progress 5.");
-}
-
 function hapusPesanan(): void {
     console.log("Fitur Hapus Pesanan (Delete) akan dikerjakan pada Progress 5.");
 }
