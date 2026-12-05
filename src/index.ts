@@ -205,7 +205,7 @@ function jalankanAplikasi(): void {
                 lihatPesanan();
                 break;
             case 3:
-                tambahPesanan();
+                ubahPesanan();
                 break;
             case 4:
                 hapusPesanan();
@@ -339,11 +339,6 @@ function tambahPesanan(): void {
 }
 
 
-
-//function hapusPesanan(): void {
-    console.log("Fitur Hapus Pesanan (Delete) akan dikerjakan pada Progress 5.");
-//}
-
 function cariMenu(): void {
     console.log("Fitur Cari Menu (Search) akan dikerjakan pada Progress 6.");
 }
@@ -414,10 +409,6 @@ function lihatPesanan(): void {
         }
     }
 }
-
-//function hapusPesanan() {
-    throw new Error("Function not implemented.");
-//}
 
 // ----------------------------------------------------------------------------
 // [PROGRESS 5] FITUR UPDATE (UBAH PESANAN BERDASARKAN ID)
