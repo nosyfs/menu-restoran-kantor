@@ -205,7 +205,7 @@ function jalankanAplikasi(): void {
                 lihatPesanan();
                 break;
             case 3:
-                ubahPesanan();
+                tambahPesanan();
                 break;
             case 4:
                 hapusPesanan();
@@ -414,6 +414,11 @@ function lihatPesanan(): void {
         }
     }
 }
+
+//function hapusPesanan() {
+    throw new Error("Function not implemented.");
+//}
+
 // ----------------------------------------------------------------------------
 // [PROGRESS 5] FITUR UPDATE (UBAH PESANAN BERDASARKAN ID)
 // Mencakup: cari by ID, tampilkan data lama, opsi lewati input kosong,
@@ -534,7 +539,6 @@ function ubahPesanan(): void {
         `\nBerhasil! Pesanan [${pesananDiperbarui.id}] diperbarui menjadi ${pesananDiperbarui.namaMenu} x${pesananDiperbarui.porsi} (Subtotal: Rp${subtotalBaru.toLocaleString("id-ID")}).`
     );
 }
-
 // ----------------------------------------------------------------------------
 // [PROGRESS 5 - Jumat, 4 Des 2026] DELETE PESANAN
 //  hapus data by ID dengan konfirmasi Y/N menggunakan splice()
