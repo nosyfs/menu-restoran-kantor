@@ -414,12 +414,12 @@ function lihatPesanan(): void {
         }
     }
 }
-<<<<<<< HEAD
+
 function hapusPesanan() {
     throw new Error("Function not implemented.");
 }
 
-=======
+
 // ----------------------------------------------------------------------------
 // [PROGRESS 5] FITUR UPDATE (UBAH PESANAN BERDASARKAN ID)
 // Mencakup: cari by ID, tampilkan data lama, opsi lewati input kosong,
@@ -540,4 +540,4 @@ function ubahPesanan(): void {
         `\nBerhasil! Pesanan [${pesananDiperbarui.id}] diperbarui menjadi ${pesananDiperbarui.namaMenu} x${pesananDiperbarui.porsi} (Subtotal: Rp${subtotalBaru.toLocaleString("id-ID")}).`
     );
 }
->>>>>>> df53d5533b8c9be579b5acd970b881ba2887a254
+
