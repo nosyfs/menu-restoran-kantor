@@ -415,10 +415,9 @@ function lihatPesanan(): void {
     }
 }
 
-function hapusPesanan() {
+//function hapusPesanan() {
     throw new Error("Function not implemented.");
-}
-
+//}
 
 // ----------------------------------------------------------------------------
 // [PROGRESS 5] FITUR UPDATE (UBAH PESANAN BERDASARKAN ID)
@@ -540,4 +539,40 @@ function ubahPesanan(): void {
         `\nBerhasil! Pesanan [${pesananDiperbarui.id}] diperbarui menjadi ${pesananDiperbarui.namaMenu} x${pesananDiperbarui.porsi} (Subtotal: Rp${subtotalBaru.toLocaleString("id-ID")}).`
     );
 }
+// ----------------------------------------------------------------------------
+// [PROGRESS 5 - Jumat, 4 Des 2026] DELETE PESANAN
+//  hapus data by ID dengan konfirmasi Y/N menggunakan splice()
+// ----------------------------------------------------------------------------
+function hapusPesanan(): void {
+    console.log("\n--- HAPUS PESANAN ---");
 
+    // Cek jika daftar pesanan kosong
+    if (daftarPesanan.length === 0) {
+        console.log("Belum ada pesanan yang dapat dihapus.");
+        return;
+    }
+
+    const targetId: string = readlineSync.question("Masukkan ID Pesanan yang ingin dihapus: ").trim().toUpperCase();
+    const indexTarget: number = daftarPesanan.findIndex((item: Pesanan) => item.id === targetId);
+
+    // Pesan jika ID tidak ditemukan
+    if (indexTarget === -1) {
+        console.log(`Pesanan dengan ID "${targetId}" tidak ditemukan.`);
+        return;
+    }
+
+    const pesananDihapus: Pesanan = daftarPesanan[indexTarget]!;
+    const konfirmasi: string = readlineSync
+        .question(`Yakin ingin menghapus pesanan [${pesananDihapus.id}] ${pesananDihapus.namaMenu}? (Y/N): `)
+        .trim()
+        .toUpperCase();
+
+    // Konfirmasi penghapusan Y/N
+    if (konfirmasi === "Y") {
+        // Menghapus 1 elemen pada posisi indexTarget menggunakan splice()
+        daftarPesanan.splice(indexTarget, 1);
+        console.log(`Pesanan [${pesananDihapus.id}] ${pesananDihapus.namaMenu} berhasil dihapus.`);
+    } else {
+        console.log("Penghapusan pesanan dibatalkan.");
+    }
+}
