@@ -47,6 +47,8 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Fondasi Materi UTS (Ekspresi & Operator, Seleksi Kondisi, Tipe Data & Variabel, Komentar) & Menu Utama berjalan.
 
 ### Progress 3
+- [ ] Fitur Loop, Create (tambah data baru dengan ID unik dan penyimpanan array via push) berjalan di src/index.ts.
+- [ ] 
 
 **Mata Kuliah:** Pemrogaman Dasar
 
