@@ -396,7 +396,7 @@ function lihatPesanan(): void {
             console.log(`Nama Menu     : ${detailPesanan.namaMenu}`);
             console.log(`Kategori      : ${detailPesanan.kategori}`);
             console.log(`Harga Satuan  : Rp${detailPesanan.harga.toLocaleString("id-ID")}`);
-            console.log(`Jumlah Pogit i  : ${detailPesanan.porsi}`);
+            console.log(`Jumlah Porsi  : ${detailPesanan.porsi}`);
             console.log(`Subtotal      : Rp${subtotalDetail.toLocaleString("id-ID")}`);
             console.log("----------------------");
         }
