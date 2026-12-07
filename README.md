@@ -64,6 +64,13 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Kasus tepi (ID tidak ditemukan / data kosong) ditangani dengan aman tanpa error.
 - [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Update & Delete, 3.1 (splice/filter), Screenshot 4 dan 5, serta 3.2.
 
+### Progress 6
+- [ ]Fitur Search (kata kunci case-insensitive + filter tambahan + tampilan jumlah hasil) telah berfungsi.
+- [ ]Seluruh ketentuan Materi UTS (4 jenis operator, min. 4 if, 1 switch, nested 3 tingkat, tipe data, const/let, komentar)
+  dan Materi Baru (3 jenis loop, operasi array, min. 4 fungsi bertipe) telah terintegrasi penuh di src/index.ts.
+- [ ]Tabel kontribusi anggota di README.md telah diperbarui.
+- [ ]Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Search, seluruh baris 3.1, Screenshot 6; BAB I dan II disesuaikan bila rancangan berubah.
+
 
 **Mata Kuliah:** Pemrogaman Dasar
 
