@@ -38,10 +38,13 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Penyusunan Proposal Awal
 - [ ] Analisis masalah
 - [ ] Menyusun Pembagian tugas setiap anggota
+- [ ] Draft laporan (Sampul, 1.1, 1.2 awal, rencana 3.2) tersimpan di docs/ pada branch main.
 
 ### Progress 2
-- [ ] Flowchart menu utama
-- [ ] Laporan 1.3 sampai 1.5
+- [ ] Draft laporan di docs/ diperbarui: BAB I (1.3–1.5 menu utama), BAB II, 3.1 baris fondasi UTS, dan Screenshot 1.
+- [ ] Flowchart alur menu utama (Bagian B) telah selesai dan ditempel di laporan BAB II (draf di docs/).
+- [ ] Definisi struktur data & minimal 4 fungsi bertipe telah dirancang di src/index.ts.
+- [ ] Fondasi Materi UTS (Ekspresi & Operator, Seleksi Kondisi, Tipe Data & Variabel, Komentar) & Menu Utama berjalan.
 
 **Mata Kuliah:** Pemrogaman Dasar
 
