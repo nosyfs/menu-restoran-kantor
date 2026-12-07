@@ -339,9 +339,6 @@ function tambahPesanan(): void {
 }
 
 
-function bayarDanCetakNota(): void {
-    console.log("Fitur Bayar dan Cetak Nota akan dikerjakan pada Progress 7.");
-}
 // ----------------------------------------------------------------------------
 // [PROGRESS 4 - Rabu, 2 Des 2026] FITUR READ (LIHAT SEMUA & DETAIL BY ID)
 // Mencakup: tampil seluruh data rapi, detail by ID via find/findIndex, loop,
@@ -634,4 +631,62 @@ function cariMenu(): void {
             `Harga: Rp${item.harga.toLocaleString("id-ID")} | Status: ${ketersediaan}`
         );
     });
+}
+// [PROGRESS 7 - Jumat, 11 Des 2026] PEMBAYARAN, DISKON & CETAK NOTA
+// Mengembangkan logika pembayaran & diskon dari proyek awal ke alur aplikasi UAS
+// ----------------------------------------------------------------------------
+function bayarDanCetakNota(): void {
+    console.log("\n============================================================");
+    console.log("                   PEMBAYARAN & CETAK NOTA                  ");
+    console.log("============================================================");
+
+    // Cek apakah ada pesanan yang akan dibayar
+    if (daftarPesanan.length === 0) {
+        console.log("Belum ada pesanan untuk dibayar.");
+        return;
+    }
+
+    let statusPembeli: string = "";
+
+    // Loop validasi status pembeli (harus "pegawai" atau "umum")
+    while (statusPembeli !== "pegawai" && statusPembeli !== "umum") {
+        statusPembeli = readlineSync.question("Masukkan Status Pembeli (Pegawai/Umum): ").trim().toLowerCase();
+        if (statusPembeli !== "pegawai" && statusPembeli !== "umum") {
+            console.log("Error: Status tidak valid! Masukkan 'Pegawai' atau 'Umum'.");
+        }
+    }
+
+    const totalSebelumDiskon: number = hitungTotalBelanja();
+    const persenDiskon: number = tentukanPersentaseDiskon(statusPembeli, totalSebelumDiskon);
+
+    // Hitung nominal potongan harga (dibulatkan ke rupiah terdekat)
+    const potongan: number = hitungPotongan(totalSebelumDiskon, persenDiskon);
+    const totalBayar: number = hitungTotalBayar(totalSebelumDiskon, potongan);
+    const totalHemat: number = totalSebelumDiskon - totalBayar;
+
+    console.log("\n-------------------- RINCIAN NOTA --------------------");
+    for (const pesanan of daftarPesanan) {
+        const sub: number = hitungSubtotal(pesanan.harga, pesanan.porsi);
+        console.log(`- ${pesanan.namaMenu} (${pesanan.porsi} x Rp${pesanan.harga.toLocaleString("id-ID")}) = Rp${sub.toLocaleString("id-ID")}`);
+    }
+    console.log("------------------------------------------------------");
+    console.log(`Status Pembeli        : ${statusPembeli === "pegawai" ? "Pegawai" : "Umum"}`);
+    console.log(`Total Sebelum Diskon  : Rp${totalSebelumDiskon.toLocaleString("id-ID")}`);
+    console.log(`Diskon                : ${persenDiskon}%`);
+    console.log(`Potongan Harga        : Rp${potongan.toLocaleString("id-ID")}`);
+    console.log(`Total Yang Dibayar    : Rp${totalBayar.toLocaleString("id-ID")}`);
+    console.log(`Total Hemat           : Rp${totalHemat.toLocaleString("id-ID")}`);
+    console.log(`Rata-rata Per Porsi   : Rp${Math.round(hitungRataRataPerPorsi()).toLocaleString("id-ID")}`);
+
+    // Seleksi kondisi pesan apresiasi diskon
+    if (persenDiskon > 0 && potongan > 0) {
+        console.log(`Keterangan            : Selamat, Anda mendapatkan diskon!`);
+    } else {
+        console.log(`Keterangan            : Belum ada diskon untuk transaksi ini.`);
+    }
+    console.log("============================================================");
+
+    // Kosongkan daftar pesanan setelah transaksi selesai dibayar
+    daftarPesanan = [];
+    console.log("Transaksi selesai. Daftar pesanan telah dikosongkan.");
 }
