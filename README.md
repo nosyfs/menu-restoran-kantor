@@ -46,6 +46,8 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Definisi struktur data & minimal 4 fungsi bertipe telah dirancang di src/index.ts.
 - [ ] Fondasi Materi UTS (Ekspresi & Operator, Seleksi Kondisi, Tipe Data & Variabel, Komentar) & Menu Utama berjalan.
 
+### Progress 3
+
 **Mata Kuliah:** Pemrogaman Dasar
 
 **Tahun Akademik:** 2026/2027
