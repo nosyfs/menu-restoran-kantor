@@ -50,7 +50,7 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Fitur Loop, Create (tambah data baru dengan ID unik dan penyimpanan array via push) berjalan di src/index.ts.
 - [ ] Validasi input dasar (input kosong, bukan angka/NaN, nilai negatif, duplikasi ID) telah diterapkan.
 - [ ] Seluruh anggota telah melakukan commit bermakna & review Pull Request sebelum merge ke main.
-- [ ] 
+- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Create, Screenshot 2, serta 3.1 dan 3.2.
 
 **Mata Kuliah:** Pemrogaman Dasar
 
