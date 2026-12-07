@@ -52,6 +52,13 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Seluruh anggota telah melakukan commit bermakna & review Pull Request sebelum merge ke main.
 - [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Create, Screenshot 2, serta 3.1 dan 3.2.
 
+### Progress 4
+- [ ] Fitur Read untuk menampilkan seluruh data dalam format rapi telah diimplementasikan di src/index.ts.
+- [ ] Fitur Read detail satu data berdasarkan ID (menggunakan find/findIndex) berjalan.
+- [ ] Penanganan kasus tepi (pesan khusus apabila data kosong atau ID tidak ditemukan) telah diterapkan.
+- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Read, 3.1 (loop & find/findIndex), Screenshot 3, dan 3.2.
+
+
 **Mata Kuliah:** Pemrogaman Dasar
 
 **Tahun Akademik:** 2026/2027
