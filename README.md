@@ -70,6 +70,11 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Tabel kontribusi anggota di README.md telah diperbarui.
 - [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Search, seluruh baris 3.1, Screenshot 6; BAB I dan II disesuaikan bila rancangan berubah.
 
+### Progress 7
+- [ ] Code freeze, laporan .docx final, README final (semua anggota)
+- [ ] Screenshot hasil program dan bukti kontribusi GitHub
+
+
 
 **Mata Kuliah:** Pemrogaman Dasar
 
