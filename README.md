@@ -39,7 +39,8 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Analisis masalah
 - [ ] Menyusun Pembagian tugas setiap anggota
 
----
+### Progress 2
+- [ ] 
 
 **Mata Kuliah:** Pemrogaman Dasar
 
