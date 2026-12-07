@@ -58,6 +58,12 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Penanganan kasus tepi (pesan khusus apabila data kosong atau ID tidak ditemukan) telah diterapkan.
 - [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Read, 3.1 (loop & find/findIndex), Screenshot 3, dan 3.2.
 
+### Progress 5
+- [ ] Fitur Update berdasarkan ID (menampilkan data lama, opsi melewati kolom kosong, tetap tervalidasi) berjalan.
+- [ ] Fitur Delete berdasarkan ID dilengkapi konfirmasi (Y/N) dan penghapusan array (splice/filter) berjalan.
+- [ ] Kasus tepi (ID tidak ditemukan / data kosong) ditangani dengan aman tanpa error.
+- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Update & Delete, 3.1 (splice/filter), Screenshot 4 dan 5, serta 3.2.
+
 
 **Mata Kuliah:** Pemrogaman Dasar
 
