@@ -339,10 +339,6 @@ function tambahPesanan(): void {
 }
 
 
-function cariMenu(): void {
-    console.log("Fitur Cari Menu (Search) akan dikerjakan pada Progress 6.");
-}
-
 function bayarDanCetakNota(): void {
     console.log("Fitur Bayar dan Cetak Nota akan dikerjakan pada Progress 7.");
 }
@@ -566,4 +562,76 @@ function hapusPesanan(): void {
     } else {
         console.log("Penghapusan pesanan dibatalkan.");
     }
+}
+// ----------------------------------------------------------------------------
+// [PROGRESS 6 - Senin, 7 Des 2026] FITUR SEARCH (KATA KUNCI + FILTER)
+// Mencakup: pencarian case-insensitive + filter kategori & harga maksimum +
+// array.filter() + menampilkan jumlah hasil & pesan jika tidak ditemukan
+// ----------------------------------------------------------------------------
+function cariMenu(): void {
+    console.log("\n--- CARI MENU NOER CHINEFOOD ---");
+
+    let kataKunci: string = "";
+
+    // Validasi kata kunci tidak boleh kosong
+    while (kataKunci === "") {
+        kataKunci = readlineSync.question("Masukkan kata kunci nama menu: ").trim().toLowerCase();
+        if (kataKunci === "") {
+            console.log("Error: Kata kunci pencarian tidak boleh kosong!");
+        }
+    }
+
+    // Filter tambahan 1: kategori menu (opsional, Enter untuk semua kategori)
+    const inputKategori: string = readlineSync
+        .question("Filter kategori (Makanan/Minuman, tekan Enter untuk semua): ")
+        .trim()
+        .toLowerCase();
+
+    // Filter tambahan 2: batas harga maksimum (opsional, Enter untuk tanpa batas harga)
+    let batasHargaMaks: number | null = null;
+    while (true) {
+        const inputHarga: string = readlineSync
+            .question("Filter harga maksimum Rp (tekan Enter untuk tanpa batas): ")
+            .trim();
+
+        if (inputHarga === "") {
+            break; // Tanpa filter harga maksimum
+        }
+
+        const hargaAngka: number = Number(inputHarga);
+        if (Number.isNaN(hargaAngka) || hargaAngka < 0) {
+            console.log("Error: Harga maksimum harus berupa angka 0 atau lebih!");
+            continue;
+        }
+
+        batasHargaMaks = hargaAngka;
+        break;
+    }
+
+    // Penyaringan data menggunakan filter() dengan pencocokan kata kunci case-insensitive dan filter tambahan
+    const hasilPencarian: Menu[] = daftarMenu.filter((menu: Menu) => {
+        const cocokNama: boolean = menu.nama.toLowerCase().includes(kataKunci);
+        const cocokKategori: boolean =
+            inputKategori === "" || menu.kategori.toLowerCase() === inputKategori;
+        const cocokHarga: boolean =
+            batasHargaMaks === null || menu.harga <= batasHargaMaks;
+
+        return cocokNama && cocokKategori && cocokHarga;
+    });
+
+    console.log(`\nJumlah hasil ditemukan: ${hasilPencarian.length}`);
+
+    if (hasilPencarian.length === 0) {
+        console.log("Menu yang sesuai dengan kriteria pencarian tidak ditemukan.");
+        return;
+    }
+
+    // Menampilkan hasil pencarian yang cocok
+    hasilPencarian.forEach((item: Menu, idx: number) => {
+        const ketersediaan: string = item.tersedia ? "Tersedia" : "Habis";
+        console.log(
+            `${idx + 1}. [${item.id}] ${item.nama} | Kategori: ${item.kategori} | ` +
+            `Harga: Rp${item.harga.toLocaleString("id-ID")} | Status: ${ketersediaan}`
+        );
+    });
 }
