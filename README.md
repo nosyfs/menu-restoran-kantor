@@ -4,7 +4,22 @@ Judul / Tema       : Noer Chinefood/Menu Restoran kantor
 
 Link Repo Public   : https://github.com/nosyfs/menu-restoran-kantor
 
+# Noer Chinefood
+Sistem Pesanan dan Kasir Restoran berbasis terminal (console) menggunakan TypeScript. Proyek tim UAS Mata Kuliah Pemrograman Dasar, Program Studi Teknologi Informasi, Fakultas Vokasi, Universitas Brawijaya (Kelas T1-B, Kelompok 9).
 
+# Deskripsi
+Noer Chinefood membantu pengguna menyusun dan mengelola pesanan makanan serta minuman restoran secara interaktif melalui terminal, lengkap dengan pencarian menu, perhitungan total belanja, potongan diskon berdasarkan status pembeli (pegawai atau umum) dan nominal transaksi, pembulatan pembayaran ke bawah kelipatan Rp100, serta pencetakan nota. Seluruh data dikelola di memori menggunakan array bertipe (Menu[] dan Pesanan[]) dengan data awal (seed data) berupa 10 menu (M001–D005) dan 2 contoh pesanan aktif (P001–P002).
+
+# Fitur
+1. Menu Utama (0–6): Menu berulang hingga keluar (0) dengan penanganan input dan pilihan tidak valid.
+2. Create: Tambah pesanan baru dengan validasi ID menu, ketersediaan, dan porsi positif, ID unik, lalu hitung subtotal.
+3. Read: Tampil semua pesanan beserta total sementara, detail per ID, serta pesan saat data kosong.
+4. Update: Ubah jumlah porsi berdasarkan ID dengan validasi input dan perbarui subtotal.
+5. Delete: Hapus pesanan berdasarkan ID dengan konfirmasi Y/N serta penanganan ID tidak ada.
+6. Search: Cari menu berdasarkan kata kunci (tidak sensitif kapital) dan filter tambahan, lengkap dengan jumlah hasil.
+7. Pembayaran & Nota: Hitung diskon status/nominal, pembulatan ke bawah kelipatan Rp100, rata-rata per porsi, cetak nota, lalu kosongkan pesanan.
+
+# Kontribusi Anggota
 |  Nama Anggota  | NIM | Akun GitHub | Fitur / Bagian Kode | Pull Request Utama |
 |---|---|---|---|---|
 | Noer Syifa Sugiyanto |263140700111035| (@nosyfs) | Fondasi (tipe data dan data awal), fitur read, fitur update, Flowchart|https://github.com/nosyfs/menu-restoran-kantor/pull/9|
