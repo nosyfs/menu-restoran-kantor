@@ -1,21 +1,16 @@
-==== PENGUMPULAN PROGRESS 1 — UAS PEMROGRAMAN DASAR ====
+Kelas / Kelompok   : T1B / Kelompok-9
 
-Kelas / Kelompok   : T1[B] / Kelompok-[9]
-
-Judul / Tema       : [Noer Chinefood]
+Judul / Tema       : Noer Chinefood/Menu Restoran kantor
 
 Link Repo Public   : https://github.com/nosyfs/menu-restoran-kantor
 
-Daftar Anggota & Akun GitHub:
-1. [Noer Syifa Sugiyanto] - [263140700111035] (@nosyfs)
-2. [Airilsyah Ramadhan] - [263140700111051] (@rielcount)
-3. [Mario Jhony Gunawan] - [263140700111047] (@mariojg-hebat)
 
-| No. | Nama Anggota | Jobdesc |
-|---|---|---|
-| 1 | Noer Syifa Sugiyanto | Bertanggung jawab dalam pengelolaan repository ( yang memegang akun utama github), Menyusun Proposal, membantu pengembangan koding program |
-| 2 | Airilsyah Ramadhan | Menyusun Proposal, Menyusun Readme.md, dan membantu mengembangkan kode program, serta dokumentator project
-| 3 | Mario Jhony Gunawan | analisis permasalahan, Menyusun Readme.md, dan merancang fitur aplikasi / web|
+|  Nama Anggota  | NIM | Akun GitHub | Fitur / Bagian Kode | Pull Request Utama |
+|---|---|---|---|---|
+| Noer Syifa Sugiyanto |263140700111035| (@nosyfs) | Fondasi (tipe data dan data awal), fitur read, fitur update, Flowchart|https://github.com/nosyfs/menu-restoran-kantor/pull/8|
+| Airilsyah Ramadhan |263140700111051| (@rielcount) | Fondasi (Fungsi perhitungan), fitur create, fitur delete|https://github.com/nosyfs/menu-restoran-kantor/pull/9|
+| Mario Jhony Gunawan |263140700111047| (@mariojg-hebat) | Fondasi (tampilan menu dan fungsi bantu), fitur search, fitur pembayaran|https://github.com/nosyfs/menu-restoran-kantor/pull/10|
+
 
 ## Rencana Pengembangan Project
 Proses pengembangan di lakukan secara berkala sebagai berikut :
@@ -66,6 +61,7 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 
 ### Progress 6
 - [ ] Fitur Search (kata kunci case-insensitive + filter tambahan + tampilan jumlah hasil) telah berfungsi. (@mariojg-hebat)
+- [ ] Fitur cetak nota (@mariojg-hebat)
 - [ ] README.md (@mariojg-hebat)
 - [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Search, seluruh baris 3.1, Screenshot 6 (@rielcount)
 
