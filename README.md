@@ -7,9 +7,9 @@ Link Repo Public   : https://github.com/nosyfs/menu-restoran-kantor
 
 |  Nama Anggota  | NIM | Akun GitHub | Fitur / Bagian Kode | Pull Request Utama |
 |---|---|---|---|---|
-| Noer Syifa Sugiyanto |263140700111035| (@nosyfs) | Fondasi (tipe data dan data awal), fitur read, fitur update, Flowchart|https://github.com/nosyfs/menu-restoran-kantor/pull/8|
-| Airilsyah Ramadhan |263140700111051| (@rielcount) | Fondasi (Fungsi perhitungan), fitur create, fitur delete|https://github.com/nosyfs/menu-restoran-kantor/pull/9|
-| Mario Jhony Gunawan |263140700111047| (@mariojg-hebat) | Fondasi (tampilan menu dan fungsi bantu), fitur search, fitur pembayaran|https://github.com/nosyfs/menu-restoran-kantor/pull/10|
+| Noer Syifa Sugiyanto |263140700111035| (@nosyfs) | Fondasi (tipe data dan data awal), fitur read, fitur update, Flowchart|https://github.com/nosyfs/menu-restoran-kantor/pull/9|
+| Airilsyah Ramadhan |263140700111051| (@rielcount) | Fondasi (Fungsi perhitungan), fitur create, fitur delete|https://github.com/nosyfs/menu-restoran-kantor/pull/10|
+| Mario Jhony Gunawan |263140700111047| (@mariojg-hebat) | Fondasi (tampilan menu dan fungsi bantu), fitur search, fitur pembayaran|https://github.com/nosyfs/menu-restoran-kantor/pull/12|
 
 
 ## Rencana Pengembangan Project
