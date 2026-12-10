@@ -13,9 +13,9 @@ Daftar Anggota & Akun GitHub:
 
 | No. | Nama Anggota | Jobdesc |
 |---|---|---|
-| 1 | Noer Syifa Sugiyanto | Bertanggung jawab dalam pengelolaan repository ( yang memegang akun utama github), membantu pengembangan koding program |
-| 2 | Airilsyah Ramadhan | Menyusun Readme.md, dan membantu mengembangkan kode program, serta dokumentator project
-| 3 | Mario Jhony Gunawan | Menyusun Proposal , analisis permasalahan, dan merancang fitur aplikasi / web|
+| 1 | Noer Syifa Sugiyanto | Bertanggung jawab dalam pengelolaan repository ( yang memegang akun utama github), Menyusun Proposal, membantu pengembangan koding program |
+| 2 | Airilsyah Ramadhan | Menyusun Proposal, Menyusun Readme.md, dan membantu mengembangkan kode program, serta dokumentator project
+| 3 | Mario Jhony Gunawan | analisis permasalahan, Menyusun Readme.md, dan merancang fitur aplikasi / web|
 
 ## Rencana Pengembangan Project
 Proses pengembangan di lakukan secara berkala sebagai berikut :
@@ -31,44 +31,43 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 ## Progress Pengerjaan
 
 ### Progress 1
-- [ ] Membuat Repository Hub
-- [ ] Menyiapkan Struktur Awal
-- [ ] Konfigurasi TypeScript
-- [ ] Membuat Program Hello Console
-- [ ] Penyusunan Proposal Awal
-- [ ] Analisis masalah
-- [ ] Menyusun Pembagian tugas setiap anggota
-- [ ] Draft laporan (Sampul, 1.1, 1.2 awal, rencana 3.2) tersimpan di docs/ pada branch main.
+- [ ] Membuat Repository Hub(@nosyfs)
+- [ ] Menyiapkan gitignore, tsconfig.json, src/index.ts (@rielcount)
+- [ ] Menyusun Pembagian tugas setiap anggota (semua anggota)
+- [ ] Laporan Bagian A: 1.1 Deskripsi Masalah dan 1.2 Decomposition (semua anggota)
 
 ### Progress 2
-- [ ] Draft laporan di docs/ diperbarui: BAB I (1.3–1.5 menu utama), BAB II, 3.1 baris fondasi UTS, dan Screenshot 1.
-- [ ] Flowchart alur menu utama (Bagian B) telah selesai dan ditempel di laporan BAB II (draf di docs/).
-- [ ] Definisi struktur data & minimal 4 fungsi bertipe telah dirancang di src/index.ts.
-- [ ] Fondasi Materi UTS (Ekspresi & Operator, Seleksi Kondisi, Tipe Data & Variabel, Komentar) & Menu Utama berjalan.
+- [ ] Draft laporan di docs/ diperbarui: BAB I (1.3–1.5 menu utama), BAB II, dan Screenshot 1. (@nosyfs)
+- [ ] Draft laporan di docs/ diperbarui: tabel 3.1 baris fondasi UTS (@rielcount)
+- [ ] Flowchart alur menu utama (Bagian B) telah selesai dan ditempel di laporan BAB II (draf di docs/). (@nosyfs)
+- [ ] Fondasi Materi UTS (Ekspresi & Operator, Seleksi Kondisi, Definisi struktur data & minimal 4 fungsi bertipe). (@rielcount)
+- [ ] Fondasi Materi UTS ( Tipe Data & Variabel) (@nosyfs) 
+- [ ]  Fondasi Materi UTS (Menu Utama berjalan). (@mariojg-hebat)
+- [ ]  README.md (@mariojg-hebat)
 
 ### Progress 3
-- [ ] Fitur Loop, Create (tambah data baru dengan ID unik dan penyimpanan array via push) berjalan di src/index.ts.
-- [ ] Validasi input dasar (input kosong, bukan angka/NaN, nilai negatif, duplikasi ID) telah diterapkan.
-- [ ] Seluruh anggota telah melakukan commit bermakna & review Pull Request sebelum merge ke main.
-- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Create, Screenshot 2, serta 3.1 dan 3.2.
+- [ ] Fitur Create, Validasi input dasar (@rielcount)
+- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Create, Screenshot 2. (@nosyfs)
+- [ ] Draft laporan di docs/ diperbarui: tabel 3.1 dan 3.2. (@rielcount)
+- [ ] README.md (@mariojg-hebat)
 
 ### Progress 4
-- [ ] Fitur Read untuk menampilkan seluruh data dalam format rapi telah diimplementasikan di src/index.ts.
-- [ ] Fitur Read detail satu data berdasarkan ID (menggunakan find/findIndex) berjalan.
-- [ ] Penanganan kasus tepi (pesan khusus apabila data kosong atau ID tidak ditemukan) telah diterapkan.
-- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Read, 3.1 (loop & find/findIndex), Screenshot 3, dan 3.2.
+- [ ] Fitur Read detail satu data berdasarkan ID, tampil semua data, Penanganan kasus tepi. (@nosyfs)
+- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Read, Screenshot 3 (@nosyfs)
+- [ ] Draft laporan di docs/ diperbarui: tabel 3.1 (loop & find/findIndex), Screenshot 3, dan 3.2. (@rielcount)
+- [ ] README.md (@mariojg-hebat)
 
 ### Progress 5
-- [ ] Fitur Update berdasarkan ID (menampilkan data lama, opsi melewati kolom kosong, tetap tervalidasi) berjalan.
-- [ ] Fitur Delete berdasarkan ID dilengkapi konfirmasi (Y/N) dan penghapusan array (splice/filter) berjalan.
-- [ ] Kasus tepi (ID tidak ditemukan / data kosong) ditangani dengan aman tanpa error.
-- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Update & Delete, 3.1 (splice/filter), Screenshot 4 dan 5, serta 3.2.
+- [ ] Fitur Update berdasarkan ID (menampilkan data lama, opsi melewati kolom kosong, tetap tervalidasi) berjalan. (@nosyfs)
+- [ ] Fitur Delete berdasarkan ID dilengkapi konfirmasi (Y/N) dan penghapusan array (splice/filter) berjalan. (@rielcount)
+- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Update & Delete, Screenshot 4 dan 5 (@nosyfs)
+- [ ]  Draft laporan di docs/ diperbarui: tabel 3.1 (splice/filter), serta 3.2. (@rielcount)
+- [ ]  README.md (@mariojg-hebat)
 
 ### Progress 6
-- [ ] Fitur Search (kata kunci case-insensitive + filter tambahan + tampilan jumlah hasil) telah berfungsi.
-- [ ] Seluruh ketentuan Materi UTS (4 jenis operator, min. 4 if, 1 switch, nested 3 tingkat, tipe data, const/let, komentar) dan Materi Baru (3 jenis loop, operasi array, min. 4 fungsi bertipe) telah terintegrasi penuh di src/index.ts.
-- [ ] Tabel kontribusi anggota di README.md telah diperbarui.
-- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Search, seluruh baris 3.1, Screenshot 6; BAB I dan II disesuaikan bila rancangan berubah.
+- [ ] Fitur Search (kata kunci case-insensitive + filter tambahan + tampilan jumlah hasil) telah berfungsi. (@mariojg-hebat)
+- [ ] README.md (@mariojg-hebat)
+- [ ] Draft laporan di docs/ diperbarui: 1.5 langkah algoritma Search, seluruh baris 3.1, Screenshot 6 (@rielcount)
 
 ### Progress 7
 - [ ] Code freeze, laporan .docx final, README final (semua anggota)
