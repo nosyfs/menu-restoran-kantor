@@ -5,19 +5,32 @@ Judul / Tema       : Noer Chinefood/Menu Restoran kantor
 Link Repo Public   : https://github.com/nosyfs/menu-restoran-kantor
 
 # Noer Chinefood
-Sistem Pesanan dan Kasir Restoran berbasis terminal (console) menggunakan TypeScript. Proyek tim UAS Mata Kuliah Pemrograman Dasar, Program Studi Teknologi Informasi, Fakultas Vokasi, Universitas Brawijaya (Kelas T1-B, Kelompok 9).
+Aplikasi pemesanan makanan dan minuman berbasis terminal (console) menggunakan TypeScript. Proyek tim UAS Pemrograman Dasar, Program Studi Teknologi Informasi, Fakultas Vokasi, Universitas Brawijaya (Kelas T1-B, Kelompok 9). Dosen pengampu: Salnan Ratih Asriningtias, ST., MT.
 
 # Deskripsi
-Noer Chinefood membantu pengguna menyusun dan mengelola pesanan makanan serta minuman restoran secara interaktif melalui terminal, lengkap dengan pencarian menu, perhitungan total belanja, potongan diskon berdasarkan status pembeli (pegawai atau umum) dan nominal transaksi, pembulatan pembayaran ke bawah kelipatan Rp100, serta pencetakan nota. Seluruh data dikelola di memori menggunakan array bertipe (Menu[] dan Pesanan[]) dengan data awal (seed data) berupa 10 menu (M001–D005) dan 2 contoh pesanan aktif (P001–P002).
+Noer Chinefood membantu pelanggan restoran menyusun pesanan langsung dari terminal: menambah, melihat, mengubah, dan menghapus pesanan, mencari menu, lalu membayar dan mencetak nota. Diskon dihitung otomatis berdasarkan status pembeli (Pegawai atau Umum) dan total belanja, kemudian total bayar dibulatkan ke bawah ke kelipatan Rp100.
+
+Seluruh data disimpan di memori (array) dan diawali 10 menu (5 makanan, 5 minuman) serta 2 pesanan contoh. Data akan kembali ke kondisi awal setiap program dijalankan ulang.
 
 # Fitur
-1. Menu Utama (0–6): Menu berulang hingga keluar (0) dengan penanganan input dan pilihan tidak valid.
-2. Create: Tambah pesanan baru dengan validasi ID menu, ketersediaan, dan porsi positif, ID unik, lalu hitung subtotal.
-3. Read: Tampil semua pesanan beserta total sementara, detail per ID, serta pesan saat data kosong.
-4. Update: Ubah jumlah porsi berdasarkan ID dengan validasi input dan perbarui subtotal.
-5. Delete: Hapus pesanan berdasarkan ID dengan konfirmasi Y/N serta penanganan ID tidak ada.
-6. Search: Cari menu berdasarkan kata kunci (tidak sensitif kapital) dan filter tambahan, lengkap dengan jumlah hasil.
-7. Pembayaran & Nota: Hitung diskon status/nominal, pembulatan ke bawah kelipatan Rp100, rata-rata per porsi, cetak nota, lalu kosongkan pesanan.
+1. Create:Pilih menu berdasarkan ID (contoh M001, D001), isi jumlah porsi. Menu yang habis ditolak, porsi harus bilangan bulat positif, ID pesanan dibuat otomatis (P003, dst.). Ketik 0 untuk batal.
+2. Read: Menampilkan seluruh pesanan beserta total sementara, lalu detail satu pesanan berdasarkan ID. Ada pesan khusus jika pesanan kosong atau ID tidak ditemukan.
+3. Update: Mengganti menu dan/atau jumlah porsi berdasarkan ID. Kolom yang dikosongkan (Enter) mempertahankan nilai lama.
+4. Delete: Menghapus pesanan berdasarkan ID dengan konfirmasi (Y/N).
+5. Search: Pencarian nama menu tanpa membedakan huruf besar/kecil, dengan filter tambahan kategori dan harga maksimum. Menampilkan jumlah hasil.
+6. Pembayaran & Nota: Memilih status pembeli, menghitung diskon, mencetak nota, lalu mengosongkan pesanan.
+
+# Cara Instal dan Menjalankan
+Prasyarat: Node.js dan npm sudah terpasang.
+```
+bash
+
+git clone https://github.com/nosyfs/menu-restoran-kantor.git
+cd menu-restoran-kantor
+npm install
+npx tsc
+node dist/index.js
+```
 
 # Kontribusi Anggota
 |  Nama Anggota  | NIM | Akun GitHub | Fitur / Bagian Kode | Pull Request Utama |
@@ -84,8 +97,5 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 - [ ] Code freeze, laporan .docx final, README final (semua anggota)
 - [ ] Screenshot hasil program dan bukti kontribusi GitHub
 
+# Screenshot
 
-
-**Mata Kuliah:** Pemrogaman Dasar
-
-**Tahun Akademik:** 2026/2027
