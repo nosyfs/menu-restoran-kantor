@@ -104,5 +104,4 @@ Proses pengembangan di lakukan secara berkala sebagai berikut :
 
 ![Screenshot 2](WhatsApp%20Image%202026-12-11%20at%2023.22.45.jpeg)
 
-![Screenshot 3](WhatsApp%20Image%202026-12-11%20at%2023.23.34.jpeg)
 
